@@ -1,0 +1,16 @@
+<StackLayout>
+    <Entry x:Name="NoteEntry" Placeholder="Введите заметку" />
+    <Button Text="Добавить" Clicked="OnAddNoteClicked" />
+    <Button Text="Сохранить" Clicked="OnSaveNotesClicked" />
+    <CollectionView ItemsSource="{Binding Notes}">
+        <CollectionView.ItemTemplate>
+            <DataTemplate>
+                <StackLayout Orientation="Horizontal">
+                    <Label Text="{Binding Text}" />
+                    <Label Text="{Binding Date}" />
+                    <Button Text="Удалить" Clicked="OnDeleteNoteClicked" />
+                </StackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+</StackLayout>
